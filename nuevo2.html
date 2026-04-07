@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> GLOW GIRLS SHOP</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#fff0f6}
+header{background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;text-align:center;padding:25px}
+nav{background:#ffc0cb;padding:10px;text-align:center;position:sticky;top:0}
+nav a{margin:10px;text-decoration:none;font-weight:bold;color:black}
+.banner{background:url('https://images.unsplash.com/photo-1596462502278-27bfdc403348') center/cover;height:250px;color:white;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
+.section{padding:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.product{background:white;padding:10px;border-radius:12px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:0.3s}
+.product:hover{transform:scale(1.05)}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+button{background:#ff1493;color:white;border:none;padding:8px;border-radius:6px;margin:5px;cursor:pointer}
+#cart{position:fixed;right:10px;top:10px;background:white;padding:15px;border-radius:10px;width:220px;box-shadow:0 0 15px rgba(0,0,0,0.3)}
+footer{background:#ff69b4;color:white;text-align:center;padding:15px;margin-top:20px}
+
+/* BOTÓN WHATSAPP */
+#whatsapp-btn{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:#F5B0ED;
+ color:white;
+ font-size:28px;
+ padding:12px 15px;
+ border-radius:50%;
+ text-decoration:none;
+ box-shadow:0 4px 10px rgba(0,0,0,0.3);
+ transition:0.3s;
+}
+
+#whatsapp-btn:hover{
+ transform:scale(1.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1> GLOW GIRLS SHOP</h1>
+<p>Tienda profesional de maquillaje</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#labiales">Labiales</a>
+<a href="#ojos">Ojos</a>
+<a href="#rostro">Rostro</a>
+<a href="#ofertas">Ofertas</a>
+</nav>
+
+<div id="inicio" class="banner">✨ Maquillaje que resalta tu belleza ✨</div>
+
+
+
+<div id="labiales" class="section">
+<h2>💄 Labiales</h2>
+<div class="products" id="labiales-container"></div>
+</div>
+
+<div id="ojos" class="section">
+<h2>👁️ Ojos</h2>
+<div class="products" id="ojos-container"></div>
+</div>
+
+<div id="rostro" class="section">
+<h2>✨ Rostro</h2>
+<div class="products" id="rostro-container"></div>
+</div>
+
+<div id="ofertas" class="section">
+<h2>🔥 Ofertas</h2>
+<div class="products" id="ofertas-container"></div>
+</div>
+
+<footer>
+<p>✨</p>
+</footer>
+
+<script>
+
+let total=0;
+
+const labiales=[
+{name:"Maybelline SuperStay Matte Ink",price:12,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa"},
+{name:"L'Oréal Rouge Signature",price:14,img:"https://tse4.mm.bing.net/th/id/OIP.8QheMAFoYUbahGDjP3pRqwHaHR?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"MAC Ruby Woo",price:25,img:"https://tse4.mm.bing.net/th/id/OIP.eQ7_5kQOYFr0H2XfZoE1JQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"}
+];
+
+const ojos=[
+{name:"Maybelline Lash Sensational Mascara",price:11,img:"https://tse3.mm.bing.net/th/id/OIP.LH4HUJaZv4-tMG_7VZxyegHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"L'Oréal Voluminous Mascara",price:13,img:"https://media1.popsugar-assets.com/files/thumbor/rHR-KKao-j02bpOtSzA6so0Zs1c/fit-in/2048xorig/filters:format_auto-!!-:strip_icc-!!-/2018/05/08/863/n/1922153/tmp_LkorYs_e8b2b9dec6b51c42_61PKbH1UZnL._SL1000_.jpg"},
+{name:"Paleta MAC Eye Shadow",price:30,img:"https://i.ytimg.com/vi/2Jyo-lkSvsQ/maxresdefault.jpg"}
+];
+
+const rostro=[
+{name:"Maybelline Fit Me Base",price:10,img:"https://www.kroger.com/product/images/large/front/0004155443347"},
+{name:"L'Oréal Infallible Foundation",price:15,img:"https://i5.walmartimages.com/seo/L-Oreal-Paris-Infallible-Fresh-Wear-24-Hr-Liquid-Foundation-Makeup-400-Pearl-1-oz_1c7a2a24-fa9c-4878-a1db-19e3e2b8c9f2.4d2a4ebf7d81e758d56acca830381c09.png"},
+{name:"MAC Studio Fix Fluid",price:35,img:"https://th.bing.com/th/id/R.d9df11806805408a20649496b597038e?rik=vlVlMFSpJtzI%2bw"}
+];
+
+const ofertas=[
+{name:"Combo Maybelline Labial + Rimel",price:18,img:"https://tse4.mm.bing.net/th/id/OIP.SszlttQAs-6r4W_ZxJFevwHaHj?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"Kit L'Oréal Maquillaje",price:20,img:"https://m.media-amazon.com/images/I/61vk0TDS8eL._AC_SL1200_.jpg"},
+{name:"Set MAC Profesional",price:40,img:"https://rukminim2.flixcart.com/image/850/1000/makeup-kit/b/e/f/professional-makeup-kit-mac-original-imaerhugparyrkwy.jpeg?q=20&crop=false"}
+];
+
+function mostrarProductos(lista, contenedor){
+ lista.forEach(p=>{
+  let div=document.createElement('div');
+  div.className='product';
+
+  div.innerHTML=`
+  <img src="${p.img}">
+  <h3>${p.name}</h3>
+  <p>$${p.price}</p>
+
+  <a href="https://wa.me/593988404997?text=Hola,%20quiero%20comprar%20${p.name}%20por%20$${p.price}" target="_blank">
+  <button>📲 Pedir por WhatsApp</button>
+  </a>
+
+  `;
+
+  contenedor.appendChild(div);
+ });
+}
+
+mostrarProductos(labiales, document.getElementById('labiales-container'));
+mostrarProductos(ojos, document.getElementById('ojos-container'));
+mostrarProductos(rostro, document.getElementById('rostro-container'));
+mostrarProductos(ofertas, document.getElementById('ofertas-container'));
+
+
+
+function clearCart(){
+ document.getElementById('cart-items').innerHTML='';
+ total=0;
+ document.getElementById('total').textContent=0;
+}
+
+</script>
+<footer style="text-align:center; background:#ff69b4; color:white; padding:20px;">
+
+<p style="font-size:18px; font-weight:bold;">
+✨ GLOW GIRLS SHOP ✨
+</p>
+
+<p>
+📱 WhatsApp: 
+<a href="https://wa.me/593988404997" 
+target="_blank"
+style="color:#ff1493; font-weight:bold; text-decoration:none;">
+0988404997
+</a>
+</p>
+
+<p>
+🎵 Síguenos en TikTok:
+<a href="https://www.tiktok.com/@lamejoetiendadeconfianza" 
+target="_blank"
+style="color:#ff1493; font-weight:bold; text-decoration:none;">
+@ GLOW GIRLS SHOP
+</a>
+</p>
+
+<p style="margin-top:10px;">
+💖 Gracias por confiar en nosotros💖
+</p>
+
+</footer>
+
+
+
+</body>
+</html>
